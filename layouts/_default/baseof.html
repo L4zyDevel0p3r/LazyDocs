@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ block "title" . }}{{ with .Title }}{{ . }} · {{ end }}{{ site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+    <link rel="icon" href="{{ partial "favicon.html" . | absURL }}">
+    {{ partialCached "head.html" . }}
+  </head>
+
+  <body {{ if not (eq .Params.toc false) }}class="is-toc-visible"{{ end }}>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="site-shell">
+      {{ partial "header.html" . }}
+
+      <div class="site-body">
+        <aside class="sidebar sidebar-left" id="sidebar-left" aria-label="Documents">
+          {{ partial "menu.html" .Page }}
+        </aside>
+
+        <main class="content" id="main-content">
+          {{ block "main" . }}{{ end }}
+        </main>
+
+        <aside class="sidebar sidebar-right" id="sidebar-right" aria-label="On this page">
+          {{ partial "toc.html" . }}
+        </aside>
+      </div>
+
+      {{ partial "footer.html" . }}
+    </div>
+
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

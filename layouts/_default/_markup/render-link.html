@@ -1,0 +1,19 @@
+{{/*
+  Render hook for Markdown links `[text](uuid-xxxx)`. If the destination is
+  exactly the id of a known page, render that page's link (stable against
+  file renames). Otherwise fall back to a plain href.
+
+  Note: .Destination is captured BEFORE the range — inside the range the dot
+  becomes the page, and the hook context is otherwise lost.
+*/}}
+{{ $dest := .Destination }}
+{{ $target := false }}
+{{ range site.RegularPages }}
+  {{ if eq .Params.id $dest }}{{ $target = . }}{{ end }}
+{{ end }}
+
+{{ if $target }}
+  <a href="{{ $target.RelPermalink }}" title="{{ $target.Title }}">{{ .Text | safeHTML }}</a>
+{{ else }}
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{ end }}

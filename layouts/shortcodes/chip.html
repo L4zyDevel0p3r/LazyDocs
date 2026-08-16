@@ -1,0 +1,13 @@
+{{/*
+  chip — a click-able color chip (click to copy the hex). Uses a named color
+  constant or a raw hex. Also demonstrates the ─---argument syntax.
+
+  Usage: {{< chip "claude" >}}   {{< chip "#ff00aa" >}}
+*/}}
+{{ $value := .Get 0 | default (.Get "color" | default "accent") }}
+{{ $c := partial "shortcodes/resolve-color.html" (dict "value" $value) }}
+<span class="color-chip" data-hex="{{ $c.hex }}" title="{{ $value }} · click to copy" role="button" tabindex="0">
+  <span class="swatch-dot" style="background:{{ $c.css }}"></span>
+  <span class="color-chip-code">{{ $value }}</span>
+  {{- if $c.hex }}<span class="color-chip-hex">{{ $c.hex }}</span>{{ end }}
+</span>

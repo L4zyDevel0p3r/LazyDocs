@@ -1,0 +1,9 @@
+{{/* GitHub-style heading anchor render hook. Goldmark calls this for every
+     heading level; the auto-ID (github-slug) becomes a stable #fragment. */}}
+<h{{ .Level }} id="{{ .Anchor }}" class="heading-anchored">
+  {{- if .Attributes }}{{/* pass through (unused for now) */}}{{ end -}}
+  {{- .Text | safeHTML -}}
+  <a class="heading-link" href="#{{ .Anchor }}" aria-label="Link to this heading" title="Link to this heading">
+    <svg viewBox="0 0 16 16" width="0.8em" height="0.8em" fill="currentColor" aria-hidden="true"><path d="M7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.5a2 2 0 0 1-2.83 0 .75.75 0 0 0-1.06 1.06 3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95l-1.25 1.25Zm-4.69 9.64a2 2 0 0 1 0-2.83l2.5-2.5a2 2 0 0 1 2.83 0 .75.75 0 0 0 1.06-1.06 3.5 3.5 0 0 0-4.95 0l-2.5 2.5a3.5 3.5 0 0 0 4.95 4.95l1.25-1.25a.75.75 0 0 0-1.06-1.06l-1.25 1.25a2 2 0 0 1-2.83 0Z"/></svg>
+  </a>
+</h{{ .Level }}>

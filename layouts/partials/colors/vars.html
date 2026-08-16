@@ -1,0 +1,13 @@
+{{/* Inline runtime CSS custom properties. Palette constants come from
+     data/colors.yaml (`--color-<name>`), theme overrides from site.Params. */}}
+{{- $colors := site.Data.colors }}
+{{- range $name, $value := $colors }}
+--color-{{ $name }}: {{ $value }};
+{{- end }}
+--font-sans: {{ site.Params.fontSans | default "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" }};
+--font-mono: {{ site.Params.fontMono | default "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" }};
+--bg: {{ site.Params.bg | default "#14141c" }};
+--fg: {{ site.Params.fg | default "#dfe1ea" }};
+{{- with site.Params.footerNote }}
+--footer-note: {{ . | safeCSS }};
+{{- end }}

@@ -1,3 +1,55 @@
-baseURL = 'https://example.org/'
+baseURL = 'http://localhost:1313/'
+title = 'LazyDocs'
 locale = 'en-us'
-title = 'My New Hugo Project'
+
+# We don't need the built-in taxonomy list pages or feeds. Content is pages
+# only. This keeps the page tree (and the auto-generated menu) clutter-free.
+disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap']
+cleanDestinationDir = true
+
+# ---------------------------------------------------------------------------
+# Site params
+# ---------------------------------------------------------------------------
+[params]
+  description = 'A dark, modern Hugo site for your notes and documents.'
+  footerNote = 'Made with Hugo'
+  brand = '📚 LazyDocs'
+
+# ---------------------------------------------------------------------------
+# Markdown rendering
+# ---------------------------------------------------------------------------
+[markup]
+  # Custom render hooks => GitHub-style heading anchor links and UUID-aware
+  # markdown links (layouts/_default/_markup/*.html)
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+      [markup.goldmark.renderer.hooks]
+        heading = true
+        link = true
+    [markup.goldmark.parser]
+      autoHeadingID = true
+      autoHeadingIDType = 'github-slug'
+
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    hlLines = ''
+    lineNoStart = 1
+    lineNos = false
+    noClasses = false
+    style = 'monokai'
+    tabWidth = 4
+
+  # Pagination depth for the auto-generated table of contents.
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+# ---------------------------------------------------------------------------
+# Module / asset pipeline
+# ---------------------------------------------------------------------------
+[module]
+  [module.hugoVersion]
+    extended = true

@@ -1,0 +1,9 @@
+{{/*
+  bg — inline background-colored text. Body is the colored text.
+
+  Usage: {{< bg "success" >}}all good{{< /bg >}}
+         {{< bg "#14263a" >}}custom hex background{{< /bg >}}
+*/}}
+{{ $value := .Get 0 | default (.Get "color" | default "bgcard") }}
+{{ $c := partial "shortcodes/resolve-color.html" (dict "value" $value) }}
+<span class="inline-bg" style="background-color:{{ $c.css }}; padding:0.1em 0.45em; border-radius:4px;">{{ .Inner }}</span>

@@ -1,0 +1,16 @@
+{{/*
+  Table of contents — rendered from the page's headings (Goldmark auto-ID).
+  Pinned to the right sidebar; the JS highlights the heading currently in
+  view (scrollspy). Pages with `toc: false` in front matter skip this and
+  leave a quiet column.
+*/}}
+{{ if and (not .Params.toc) .Content }}
+  <nav class="toc" aria-label="On this page">
+    <div class="toc-heading">On this page</div>
+    {{ if .TableOfContents }}
+      {{ .TableOfContents }}
+    {{ else }}
+      <p class="toc-empty">No headings.</p>
+    {{ end }}
+  </nav>
+{{ end }}

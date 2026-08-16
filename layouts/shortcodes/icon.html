@@ -1,0 +1,16 @@
+{{/*
+  icon: value — inline SVG partial (layouts/partials/icons/<name>.html), an
+  inline SVG string, or an emoji/text literal (falls back to the "doc" icon).
+*/}}
+{{ $name := .Get 0 }}
+{{ $partialPath := printf "layouts/partials/icons/%s.html" $name }}
+
+<span class="shortcode-icon">
+  {{ if (fileExists $partialPath) }}
+    {{ partial (printf "icons/%s.html" $name) . }}
+  {{ else if (strings.Contains $name "<svg") }}
+    {{ $name | safeHTML }}
+  {{ else }}
+    {{ $name }}
+  {{ end }}
+</span>

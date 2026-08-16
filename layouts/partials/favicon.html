@@ -1,0 +1,5 @@
+{{/* Output a favicon <link>. Resolution: explicit site.Params.favicon file path
+     (from assets via resources.Get), else the bundled assets/favicon.svg. */}}
+{{ $ico := "favicon.svg" }}
+{{ with site.Params.favicon }}{{ $ico = . }}{{ end }}
+{{ with resources.Get $ico }}{{ .RelPermalink }}{{ else }}{{ "/favicon.svg" | absURL }}{{ end }}

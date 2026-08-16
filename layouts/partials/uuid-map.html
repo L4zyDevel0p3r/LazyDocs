@@ -1,0 +1,10 @@
+{{/*
+  Build a map: id (page front matter) -> Page, lazily cached once.
+*/}}
+{{ $map := newScratch }}
+{{ range site.RegularPages }}
+  {{ if .Params.id }}
+    {{ $map.Set .Params.id . }}
+  {{ end }}
+{{ end }}
+{{ return $map }}

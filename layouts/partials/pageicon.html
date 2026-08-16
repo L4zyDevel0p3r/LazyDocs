@@ -1,0 +1,37 @@
+{{/*
+  Renders the icon for a page, resolving front matter `icon`. Priority:
+
+    1. Inline SVG partial (layouts/partials/icons/<name>.html)  -> icon: 'docs'
+    2. Image file under static/img/ (SVG, PNG, …)               -> icon: 'logo.svg'
+    3. Emoji / plain text literal                               -> icon: '📘'
+    4. Fallback "doc" SVG partial when nothing matches
+*/}}
+{{ $page := .page }}
+{{ $param := trim ($page.Params.icon | default "") " " }}
+{{ $image := printf "img/%s" $param }}
+
+<div class="page-icon">
+  {{ with $param }}
+    {{ if (fileExists (printf "layouts/partials/icons/%s.html" .)) }}
+      {{/* 1. Inline SVG partial */}}
+      <span class="page-icon-svg">{{ partial (printf "icons/%s.html" .) $ }}</span>
+
+    {{ else if (or (hasSuffix . ".svg") (hasSuffix . ".png") (hasSuffix . ".jpg")
+                   (hasSuffix . ".jpeg") (hasSuffix . ".webp") (hasSuffix . ".gif")) }}
+      {{/* 2. Image file (assert the file itself exists) */}}
+      {{ if (fileExists (printf "static/img/%s" .)) }}
+        <span class="page-icon-image"><img src="{{ printf "img/%s" . | relURL }}" alt="" loading="lazy"></span>
+      {{ else }}
+        {{/* A filename was requested but the file is missing -> fallback */}}
+        <span class="page-icon-svg">{{ partial "icons/doc.html" $ }}</span>
+      {{ end }}
+
+    {{ else }}
+      {{/* 3. Emoji / literal text */}}
+      <span class="page-icon-emoji">{{ . }}</span>
+    {{ end }}
+  {{ else }}
+    {{/* 4. Fallback */}}
+    <span class="page-icon-svg">{{ partial "icons/doc.html" $ }}</span>
+  {{ end }}
+</div>

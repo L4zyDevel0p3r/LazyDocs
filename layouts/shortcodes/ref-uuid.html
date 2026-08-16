@@ -1,0 +1,29 @@
+{{/*
+  ref-uuid — link to a page by its stable `id` front matter, so moving or
+  renaming files doesn't break links.
+
+  Usage:
+    {{< ref-uuid "uuid">}}text{{< /ref-uuid >}}        -> link with own text
+    {{< ref-uuid "uuid" />}}                            -> link text = target title
+    {{< ref-uuid "uuid" "My page" />}}                  -> named-arg link text
+
+  The target page is looked up by `id`; if no page carries it, a plain text
+  span is rendered (marked with ⚠) so you notice the broken reference.
+*/}}
+{{ $uuid := .Get 0 | default (.Get "uuid") }}
+{{ $label := .Get 1 | default (.Get "text") | default "" }}
+
+{{ $target := false }}
+{{ range site.RegularPages }}
+  {{ if eq .Params.id $uuid }}{{ $target = . }}{{ end }}
+{{ end }}
+
+{{ if $target }}
+  {{- if trim (or $label (.Inner)) " \n" }}
+    <a href="{{ $target.RelPermalink }}" class="uuid-link">{{ $label | default .Inner }}</a>
+  {{- else }}
+    <a href="{{ $target.RelPermalink }}" class="uuid-link">{{ $target.Title }}</a>
+  {{- end }}
+{{ else }}
+  <span class="uuid-missing" title="No page with id '{{ $uuid }}'">⚠ {{ trim (or $label (.Inner)) " \n" | default $uuid }}</span>
+{{ end }}

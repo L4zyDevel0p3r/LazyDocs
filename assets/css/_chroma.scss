@@ -1,0 +1,35 @@
+// Colour tokens used for syntax highlighting (Chroma spans with noClasses).
+// Custom dark scheme tuned for legibility and low eye strain.
+
+.chroma {
+  color: #e2e4ee;
+  background: transparent;
+}
+
+// Comments
+.chroma .c, .chroma .c1, .chroma .cm, .chroma .ch, .chroma .cg { color: #7a8092; font-style: italic; }
+.chroma .cs, .chroma .cp, .chroma .cpf { color: #8a90a4; font-style: italic; }
+
+// Keywords, operators, types
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp,
+.chroma .kr, .chroma .kt, .chroma .ow { color: #c39bff; }
+
+// Identifiers and names
+.chroma .n, .chroma .nx, .chroma .nn { color: #e2e4ee; }
+.chroma .na, .chroma .nf, .chroma .fm { color: #f2b56b; }
+.chroma .nb, .chroma .nt, .chroma .nc { color: #8fb8ff; }
+.chroma .ni, .chroma .nl { color: #d6a0f0; }
+
+// Strings
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sc, .chroma .sd,
+.chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr { color: #9ede8a; }
+
+// Numbers
+.chroma .m, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il,
+.chroma .mb, .chroma .mo { color: #83d7e8; }
+
+// Diff & errors
+.chroma .gd { color: #f7726f; background: rgba(247,114,111,.06); }
+.chroma .gi { color: #8dd88a; background: rgba(141,216,138,.06); }
+.chroma .gh, .chroma .gu { color: #8fb8ff; }
+.chroma .err { color: #ff9d94; background: rgba(255,157,148,.08); }

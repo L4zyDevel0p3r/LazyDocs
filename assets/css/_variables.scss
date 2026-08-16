@@ -1,0 +1,52 @@
+// Static design tokens. These CANNOT reference runtime Hugo values; those
+// are injected as CSS custom properties by layouts/partials/colors/vars.html.
+// Colors in this file are the theme's *own* palette (surfaces, borders,
+// accents) tuned for low eye strain on dark backgrounds.
+
+$font-sans: var(--font-sans);
+$font-mono: var(--font-mono);
+
+// Surfaces
+$bg: #14141c;         // app background
+$bg-elevated: #1b1b26; // cards, sidebar, header
+$bg-code: #191923;    // inline/highlighted code background
+$bg-soft: #20202d;    // hover, subtle emphasis
+
+// Text
+$fg: #dbe0ea;
+$fg-muted: #9aa1b4;
+$fg-subtle: #70768a;
+
+// Accent
+$accent: #8b9bff;
+$accent-hover: #a6b3ff;
+
+// Borders / hairlines
+$border: #2a2a3b;
+$border-strong: #34344a;
+
+// Semantic
+$code-fg: #f3b562;
+$link: #6ea8ff;
+$link-hover: #8ab8ff;
+$danger: #ef7a70;
+
+// Focus rings (visible on dark)
+$focus: #8b9bff;
+
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
+
+$header-h: 3.5rem;
+
+$z-header: 40;
+$z-tooltip: 50;

@@ -1,0 +1,13 @@
+{{/*
+  color — inline colored text (foreground).
+
+  Usage:
+    {{< color "claude" >}}text{{< /color >}}     text in brand color
+    {{< color "#ff00aa" >}}text{{< /color >}}    text in a raw hex color
+    {{< color "success" >}}text{{< /color >}}    named constant from data/colors.yaml
+
+  The optional body text is required (the color applies to it).
+*/}}
+{{ $value := .Get 0 | default (.Get "name" | default "accent") }}
+{{ $c := partial "shortcodes/resolve-color.html" (dict "value" $value) }}
+<span class="inline-color" style="color:{{ $c.css }}">{{ .Inner }}</span>

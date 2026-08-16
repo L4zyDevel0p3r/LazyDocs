@@ -1,0 +1,13 @@
+{{/*
+  <head> additions: CSS custom properties (palette + theme constants) inlined,
+  then the compiled SCSS stylesheet (fingerprinted, so changes bust cache).
+*/}}
+{{ $css := resources.Get "css/main.scss" | toCSS | minify | fingerprint }}
+
+<style>
+:root {
+  color-scheme: dark;
+  {{ partial "colors/vars.html" . | safeCSS }}
+}
+</style>
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">

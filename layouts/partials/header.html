@@ -1,0 +1,19 @@
+{{/*
+  Site header. Left: hamburger toggles the documents menu (mobile). Center:
+  site title. Right: "On this page" toggle (mobile, hides TOC).
+*/}}
+<header class="site-header">
+  <button class="toggle" type="button" id="menu-toggle" aria-controls="sidebar-left" aria-expanded="false" aria-label="Toggle documents menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+
+  <a class="brand" href="{{ site.Home.RelPermalink }}" rel="home">
+    {{ with site.Params.brand }}{{ . }}{{ else }}{{ site.Title }}{{ end }}
+  </a>
+
+  {{ if not (eq .Params.toc false) }}
+    <button class="toggle toggle-toc" type="button" id="toc-toggle" aria-controls="sidebar-right" aria-expanded="false" aria-label="Toggle table of contents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="9" cy="5" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="9" cy="19" r="1.5"/></svg>
+    </button>
+  {{ end }}
+</header>

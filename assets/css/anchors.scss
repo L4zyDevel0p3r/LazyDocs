@@ -1,0 +1,8 @@
+{{/*
+  Anchored headings jump targets: keep a fixed header from covering them.
+  Applies to any element with an `id` (headings, and the anchor links the
+  heading render hook emits).
+*/}}
+[id] {
+  scroll-margin-top: 5.5rem;
+}

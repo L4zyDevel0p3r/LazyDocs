@@ -1,0 +1,4 @@
+# Hugo build output and caches — regenerate with `hugo`
+/public/
+/resources/
+.hugo_build.lock

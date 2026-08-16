@@ -1,0 +1,23 @@
+{{/*
+  Resolve a color value to both a CSS expression and a literal hex.
+
+  Input : .value
+  Output: dict { css, hex }
+    - "#hexcode"        -> css "#hexcode", hex "#hexcode"
+    - "name" (color constant) -> css "var(--color-name)", hex from data/colors.yaml
+    - anything else     -> css becomes the value verbatim (inherit,
+                           rgb(...), etc.), hex empty
+*/}}
+{{ $v := .value }}
+{{ $css := $v }}
+{{ $hex := "" }}
+{{ if (strings.HasPrefix $v "#") }}
+  {{ $hex = $v }}
+{{ else }}
+  {{ $lookup := index site.Data.colors $v }}
+  {{ if $lookup }}
+    {{ $hex = $lookup }}
+    {{ $css = printf "var(--color-%s)" $v }}
+  {{ end }}
+{{ end }}
+{{ return (dict "css" (safeCSS $css) "hex" $hex) }}

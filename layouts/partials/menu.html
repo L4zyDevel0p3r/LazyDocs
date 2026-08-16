@@ -1,0 +1,133 @@
+{{/*
+  Auto-generated document menu (recursive).
+
+  Every content page is a menu item. Parent/child is decided by the
+  "_index.md / index.md is the directory" convention:
+
+    - A page named `_index.md` or `index.md` is a *directory* page: it is the
+      parent of every other page whose file path sits under its directory
+      (`content/<dir>/…`). It is NOT itself a child of anything in that dir.
+    - Any other page is a leaf under the deepest directory page above it.
+
+  This gives unlimited nesting. Order comes from front matter `order`
+  (default 0, ties broken by file path). The current page is highlighted and
+  marked ★; <details>/<summary> gives native collapse/expand — branches are
+  collapsed by default.
+*/}}
+
+{{ $ctx := dict "page" .Page }}
+
+{{/* Page universe: everything backed by a .File — regular pages AND all
+     sections (_index.md) at any depth, plus the home page. site.Sections only
+     returns top-level sections, so use site.Pages (all kinds) filtered to
+     file-backed pages. */}}
+{{ $all := slice }}
+{{ range site.Pages }}
+  {{ if .File }}
+    {{ $all = $all | append . }}
+  {{ end }}
+{{ end }}
+{{ $all = uniq $all }}
+
+
+{{/* Build the child map: for every page P, the parent Q is the longest
+     directory page whose directory still contains P. Accumulate names in an
+     ordered dict of pages (order padding keeps sort stable). */}}
+{{ $childrenOf := dict }}
+{{ range $all }}
+  {{ $childrenOf = merge $childrenOf (dict .File.Path (slice)) }}
+{{ end }}
+
+{{ range $p := $all }}
+  {{ $parent := false }}
+  {{ $best := 0 }}
+  {{ $pPath := $p.File.Path }}
+  {{ range $q := $all }}
+    {{ if and (ne $q.File.Path $pPath) (or (strings.HasSuffix $q.File.Path "_index.md") (strings.HasSuffix $q.File.Path "index.md")) }}
+      {{/* q is a directory page; does p live under q's directory? */}}
+      {{ $qDir := path.Dir $q.File.Path }}
+      {{ $req := printf "%s/" $qDir }}
+      {{ $qDepth := add 1 (len (split $qDir "/")) }}
+      {{ if and (gt $qDepth $best) (strings.HasPrefix $pPath $req) (ne $pPath $qDir) }}
+        {{ $parent = $q }}
+        {{ $best = $qDepth }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{ if $parent }}
+    {{ $order := int ($p.Params.order | default 0) }}
+    {{ $item := dict "key" (printf "%010d-%s" $order $pPath) "page" $p }}
+    {{ $list := index $childrenOf $parent.File.Path }}
+    {{ $list = $list | append $item }}
+    {{ $childrenOf = merge $childrenOf (dict $parent.File.Path $list) }}
+  {{ end }}
+{{ end }}
+
+{{/* Roots: no _index.md/index.md parent found. */}}
+{{ $roots := slice }}
+{{ range $c := $all }}
+  {{ $hasParent := false }}
+  {{ $cPath := $c.File.Path }}
+  {{ range $q := $all }}
+    {{ if and (ne $q.File.Path $cPath) (or (strings.HasSuffix $q.File.Path "_index.md") (strings.HasSuffix $q.File.Path "index.md")) }}
+      {{ $qDir := path.Dir $q.File.Path }}
+      {{ $req := printf "%s/" $qDir }}
+      {{ if and (strings.HasPrefix $cPath $req) (ne $cPath $qDir) }}
+        {{ $hasParent = true }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if not $hasParent }}
+    {{ $order := int ($c.Params.order | default 0) }}
+    {{ $roots = $roots | append (dict "key" (printf "%010d-%s" $order $cPath) "page" $c) }}
+  {{ end }}
+{{ end }}
+{{ $roots = sort $roots "key" }}
+
+<nav class="menu" id="doc-menu" aria-label="Documents">
+  <div class="menu-heading">
+    <span class="menu-title">Contents</span>
+    <button class="menu-collapse-all" type="button" aria-label="Collapse all" title="Collapse all">
+      <span aria-hidden="true">−</span>
+    </button>
+  </div>
+  <ul class="menu-list">
+    {{ range $roots }}
+      {{ template "lazydocs-menu-recursive" dict "item" . "ctx" $ctx "childrenOf" $childrenOf }}
+    {{ end }}
+  </ul>
+</nav>
+
+{{/*
+  Recursive renderer for one node.
+*/}}
+{{ define "lazydocs-menu-recursive" }}
+  {{ $node := .item.page }}
+  {{ $kids := sort (index .childrenOf $node.File.Path) "key" }}
+  {{ $current := false }}
+  {{ with $.ctx.page }}{{ with .File }}{{ $current = eq $node.File.Path $.ctx.page.File.Path }}{{ end }}{{ end }}
+
+  <li class="menu-item {{ if $current }}is-current-item{{ end }}">
+    {{ if gt (len $kids) 0 }}
+      <details class="menu-branch">
+        <summary class="menu-toggle">
+          {{ partial "pageicon.html" (dict "page" $node "ctx" $.ctx) }}
+          <a class="menu-link {{ if $current }}is-current{{ end }}" href="{{ $node.RelPermalink }}">{{ $node.Title }}</a>
+          {{ if $current }}<span class="page-marker" aria-hidden="true">★</span>{{ end }}
+        </summary>
+        <ul class="menu-list">
+          {{ range $kids }}
+            {{ template "lazydocs-menu-recursive" dict "item" . "ctx" ($.ctx) "childrenOf" ($.childrenOf) }}
+          {{ end }}
+        </ul>
+      </details>
+    {{ else }}
+      <a class="menu-item-link" href="{{ $node.RelPermalink }}">
+        {{ partial "pageicon.html" (dict "page" $node "ctx" $.ctx) }}
+        <span class="menu-title-text">{{ $node.Title }}</span>
+        {{ if $current }}<span class="page-marker" aria-hidden="true">★</span>{{ end }}
+      </a>
+    {{ end }}
+  </li>
+{{ end }}

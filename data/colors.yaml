@@ -1,0 +1,20 @@
+# Named color constants usable anywhere a hex value is expected:
+#   {{< color "claude" >}}         inline colored text
+#   {{< color text="claude" >}}    span with a custom class
+#   {{< bg "code" >}}text{{< /bg >}}   background-colored span
+#   {{< chip "claude" >}}          copy-able color chip (CSS var exposed too)
+# Hex values may also be used directly: {{< color "#ff00aa" >}}
+# These constants are also exposed as --color-<name> CSS custom properties
+# (see layouts/partials/colors/vars.html), so shortcodes can reference them.
+primary:   '#8b9bff'
+accent:    '#c39bff'
+success:   '#6fd08c'
+warning:   '#e6b45a'
+danger:    '#ef7a70'
+info:      '#6ea8ff'
+mono:      '#9ede8a'
+claude:    '#d97757'
+bgdark:    '#14141c'
+bgcard:    '#20202d'
+gold:      '#e7c26e'
+mint:      '#8ce0c5'

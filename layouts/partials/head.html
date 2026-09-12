@@ -5,6 +5,14 @@
 {{ $css := resources.Get "css/main.scss" | toCSS | minify | fingerprint }}
 
 <style>
+{{/* Site typeface: Comic Shanns 2, served locally (static/fonts/). */}}
+@font-face {
+  font-family: 'Comic Shanns 2';
+  src: url('{{ "fonts/comic-shanns-2.ttf" | relURL }}') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   {{ partial "colors/vars.html" . | safeCSS }}

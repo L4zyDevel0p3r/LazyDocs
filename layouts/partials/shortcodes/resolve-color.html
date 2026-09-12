@@ -14,7 +14,7 @@
 {{ if (strings.HasPrefix $v "#") }}
   {{ $hex = $v }}
 {{ else }}
-  {{ $lookup := index site.Data.colors $v }}
+  {{ $lookup := index (index hugo.Data "colors") $v }}
   {{ if $lookup }}
     {{ $hex = $lookup }}
     {{ $css = printf "var(--color-%s)" $v }}

@@ -1,42 +1,49 @@
-// Static design tokens. These CANNOT reference runtime Hugo values; those
-// are injected as CSS custom properties by layouts/partials/colors/vars.html.
-// Colors in this file are the theme's *own* palette (surfaces, borders,
-// accents) tuned for low eye strain on dark backgrounds.
+// Design tokens — vibrant · modern, flat (no shadows), 4px grid.
+// Surfaces are neutral dark; ONE vibrant blue accent carries all
+// interactive emphasis. Runtime overrides (fonts, bg/fg) arrive as CSS
+// custom properties from layouts/partials/colors/vars.html.
 
 $font-sans: var(--font-sans);
 $font-mono: var(--font-mono);
 
-// Surfaces
-$bg: #14141c;         // app background
-$bg-elevated: #1b1b26; // cards, sidebar, header
-$bg-code: #191923;    // inline/highlighted code background
-$bg-soft: #20202d;    // hover, subtle emphasis
+// Surfaces — neutral, flat
+$bg: #0F111C;          // app background
+$bg-elevated: #22242E; // cards, sidebar, header, inputs
+$bg-code: #161927;     // code blocks (a breath darker than elevated)
+$bg-soft: #22242E;     // hover, subtle emphasis
 
 // Text
-$fg: #dbe0ea;
-$fg-muted: #9aa1b4;
-$fg-subtle: #70768a;
+$fg: #e4e8f5;          // primary body text
+$fg-bright: #FFFFFF;   // headings, brand, strong emphasis
+$fg-muted: #989eb7;    // secondary text
+$fg-subtle: #6f748c;   // tertiary text, captions
 
-// Accent
-$accent: #8b9bff;
-$accent-hover: #a6b3ff;
+// Accent — the single action color + hover
+$accent: #00B5FF;
+$accent-hover: #4ec1ff;
+$accent-soft: #33C4FF; // lighter accent for code tokens, large text
 
-// Borders / hairlines
-$border: #2a2a3b;
-$border-strong: #34344a;
+// Borders / hairlines — subtle, flat
+$border: #2A2D3A;
+$border-strong: #3A3E52;
 
 // Semantic
-$code-fg: #f3b562;
-$link: #6ea8ff;
-$link-hover: #8ab8ff;
-$danger: #ef7a70;
+$code-fg: #33C4FF;
+$link: #00B5FF;
+$link-hover: #4ec1ff;
+$danger: #ff7d87;
+$danger-hover: #ffa5b4;
+$success: #48a982;
+$success-bright: #71bd9f;
+$warning: #db7e21;
+$on-fill: #FFFFFF; // text on top of accent fills
 
-// Focus rings (visible on dark)
-$focus: #8b9bff;
+// Focus ring — solid accent outline (flat, no glow shadows)
+$focus: #00B5FF;
 
-$radius-sm: 6px;
-$radius-md: 10px;
-$radius-lg: 14px;
+$radius-sm: 6px;   // inputs, inline code
+$radius-md: 8px;   // buttons
+$radius-lg: 12px;  // cards, code blocks, images
 
 $space-1: 4px;
 $space-2: 8px;
@@ -45,8 +52,9 @@ $space-4: 16px;
 $space-5: 24px;
 $space-6: 32px;
 $space-7: 48px;
+$space-8: 96px;
 
 $header-h: 3.5rem;
 
-$z-header: 40;
+$z-header: 100;
 $z-tooltip: 50;

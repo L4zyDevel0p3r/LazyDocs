@@ -20,11 +20,11 @@ constants** (from `data/colors.yaml`) and **raw hex codes**.
 Wrap text in the `color` shortcode:
 
 ```text
-{{< color "claude" >}}this text is claude orange{{< /color >}}
+{{< color "accent" >}}this text is vibrant blue{{< /color >}}
 {{< color "#ff00aa" >}}this text is hot pink{{< /color >}}
 ```
 
-- {{< color "claude" >}}this text is claude orange{{< /color >}}
+- {{< color "accent" >}}this text is vibrant blue{{< /color >}}
 - {{< color "#ff00aa" >}}this text is hot pink{{< /color >}}
 
 ### Background color
@@ -46,14 +46,14 @@ also becomes a CSS custom property `--color-<name>`.
 
 ```yaml
 # data/colors.yaml (excerpt)
-primary:  '#8b9bff'
-accent:   '#c39bff'
-claude:   '#d97757'
+primary:  '#00B5FF'
+accent:   '#33C4FF'
+surface:  '#0F111C'
 ```
 
 On this site the whole reachable palette is:
 
-{{< chip "primary" >}} {{< chip "accent" >}} {{< chip "success" >}} {{< chip "warning" >}} {{< chip "danger" >}} {{< chip "info" >}} {{< chip "mono" >}} {{< chip "claude" >}} {{< chip "gold" >}} {{< chip "mint" >}} {{< chip "bgdark" >}} {{< chip "bgcard" >}}
+{{< chip "primary" >}} {{< chip "accent" >}} {{< chip "surface" >}} {{< chip "elevated" >}} {{< chip "text" >}} {{< chip "muted" >}} {{< chip "success" >}} {{< chip "warning" >}} {{< chip "danger" >}} {{< chip "info" >}} {{< chip "featured" >}} {{< chip "hover" >}}
 
 Click any chip to copy its hex value.
 

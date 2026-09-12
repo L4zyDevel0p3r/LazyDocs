@@ -1,35 +1,36 @@
-// Colour tokens used for syntax highlighting (Chroma spans with noClasses).
-// Custom dark scheme tuned for legibility and low eye strain.
+// Syntax highlighting (Chroma spans with noClasses).
+// Neutral base text; the vibrant blue accent + one green + one lavender
+// carry the token colors. Tuned for #161927 code blocks.
 
 .chroma {
-  color: #e2e4ee;
+  color: #e4e8f5;
   background: transparent;
 }
 
-// Comments
-.chroma .c, .chroma .c1, .chroma .cm, .chroma .ch, .chroma .cg { color: #7a8092; font-style: italic; }
-.chroma .cs, .chroma .cp, .chroma .cpf { color: #8a90a4; font-style: italic; }
+// Comments — quiet tertiary
+.chroma .c, .chroma .c1, .chroma .cm, .chroma .ch, .chroma .cg { color: #6f748c; font-style: italic; }
+.chroma .cs, .chroma .cp, .chroma .cpf { color: #989eb7; font-style: italic; }
 
-// Keywords, operators, types
+// Keywords, operators — vibrant blue
 .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp,
-.chroma .kr, .chroma .kt, .chroma .ow { color: #c39bff; }
+.chroma .kr, .chroma .kt, .chroma .ow { color: #33C4FF; }
 
-// Identifiers and names
-.chroma .n, .chroma .nx, .chroma .nn { color: #e2e4ee; }
-.chroma .na, .chroma .nf, .chroma .fm { color: #f2b56b; }
-.chroma .nb, .chroma .nt, .chroma .nc { color: #8fb8ff; }
-.chroma .ni, .chroma .nl { color: #d6a0f0; }
+// Identifiers and names — near-white base
+.chroma .n, .chroma .nx, .chroma .nn { color: #e4e8f5; }
+.chroma .na, .chroma .nf, .chroma .fm { color: #4ec1ff; }
+.chroma .nb, .chroma .nt, .chroma .nc { color: #e1b3ff; }
+.chroma .ni, .chroma .nl { color: #e1b3ff; }
 
-// Strings
+// Strings — fresh green
 .chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sc, .chroma .sd,
-.chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr { color: #9ede8a; }
+.chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr { color: #71bd9f; }
 
-// Numbers
+// Numbers — lavender
 .chroma .m, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il,
-.chroma .mb, .chroma .mo { color: #83d7e8; }
+.chroma .mb, .chroma .mo { color: #e1b3ff; }
 
 // Diff & errors
-.chroma .gd { color: #f7726f; background: rgba(247,114,111,.06); }
-.chroma .gi { color: #8dd88a; background: rgba(141,216,138,.06); }
-.chroma .gh, .chroma .gu { color: #8fb8ff; }
-.chroma .err { color: #ff9d94; background: rgba(255,157,148,.08); }
+.chroma .gd { color: #ff7d87; background: rgba(255,125,135,.08); }
+.chroma .gi { color: #71bd9f; background: rgba(72,169,130,.12); }
+.chroma .gh, .chroma .gu { color: #33C4FF; }
+.chroma .err { color: #ffa5b4; background: rgba(255,125,135,.10); }

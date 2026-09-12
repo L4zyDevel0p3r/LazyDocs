@@ -1,13 +1,21 @@
 {{/* Inline runtime CSS custom properties. Palette constants come from
      data/colors.yaml (`--color-<name>`), theme overrides from site.Params. */}}
-{{- $colors := site.Data.colors }}
+{{- $colors := index hugo.Data "colors" }}
 {{- range $name, $value := $colors }}
 --color-{{ $name }}: {{ $value }};
 {{- end }}
---font-sans: {{ site.Params.fontSans | default "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" }};
+--font-sans: {{ site.Params.fontSans | default "'Comic Shanns 2', 'Comic Sans MS', 'Chalkboard SE', system-ui, sans-serif" }};
 --font-mono: {{ site.Params.fontMono | default "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" }};
---bg: {{ site.Params.bg | default "#14141c" }};
---fg: {{ site.Params.fg | default "#dfe1ea" }};
+--bg: {{ site.Params.bg | default "#0F111C" }};
+--fg: {{ site.Params.fg | default "#e4e8f5" }};
+--text-primary: #e4e8f5;
+--text-secondary: #989eb7;
+--text-tertiary: #6f748c;
+--text-action: #00b5ff;
+--text-action-hover: #4ec1ff;
+--text-success: #48a982;
+--text-warning: #db7e21;
+--text-error: #ff7d87;
 {{- with site.Params.footerNote }}
 --footer-note: {{ . | safeCSS }};
 {{- end }}

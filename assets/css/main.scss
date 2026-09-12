@@ -2,8 +2,11 @@
 @import 'chroma';
 
 /* ============================================================
-   LazyDocs — dark theme
+   LazyDocs — vibrant · modern · flat (no shadows)
+   Type: site font 400/16px/1.5 · headings 700 · scale 40/25/16
    Layout: header / [left nav | content | right TOC] / footer
+   Grid: max-width 1652px · 4px base unit · card radius 12px
+   Motion: 0.15s · cubic-bezier(0.4, 0, 0.2, 1)
    ============================================================ */
 
 * { box-sizing: border-box; }
@@ -14,16 +17,19 @@ body {
   margin: 0;
   font-family: $font-sans;
   font-size: 16px;
-  line-height: 1.65;
+  font-weight: 400;
+  line-height: 1.5;
   color: $fg;
   background: $bg;
   -webkit-font-smoothing: antialiased;
 }
 
+::selection { background: rgba(0, 181, 255, 0.35); color: #FFFFFF; }
+
 a { color: $link; text-decoration: none; }
 a:hover { color: $link-hover; text-decoration: underline; }
 
-// Focus visible rings
+// Focus ring — solid accent outline (flat design: no ring shadows)
 :focus-visible {
   outline: 2px solid $focus;
   outline-offset: 2px;
@@ -35,11 +41,11 @@ a:hover { color: $link-hover; text-decoration: underline; }
   left: -999px;
   top: 0;
   z-index: $z-tooltip;
-  padding: $space-2 $space-4;
+  padding: 4px 12px;
   background: $accent;
-  color: #101018;
-  font-weight: 600;
-  border-radius: $radius-sm;
+  color: $on-fill;
+  font-weight: 400;
+  border-radius: $radius-md;
   &:focus { left: $space-3; }
 }
 
@@ -58,9 +64,9 @@ a:hover { color: $link-hover; text-decoration: underline; }
   grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(160px, 240px);
   gap: 0;
   width: 100%;
-  max-width: 1500px;
+  max-width: 1652px;
   margin: 0 auto;
-  padding: 0 $space-4;
+  padding: 0 4px;
   align-items: start;
 }
 
@@ -85,7 +91,7 @@ a:hover { color: $link-hover; text-decoration: underline; }
 }
 
 /* ------------------------------------------------------------
-   Header
+   Header — flat bar, no blur/shadow
    ------------------------------------------------------------ */
 .site-header {
   position: sticky;
@@ -96,8 +102,7 @@ a:hover { color: $link-hover; text-decoration: underline; }
   gap: $space-3;
   height: $header-h;
   padding: 0 $space-5;
-  background: color-mix(in srgb, #{$bg} 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: $bg;
   border-bottom: 1px solid $border;
 }
 
@@ -105,7 +110,7 @@ a:hover { color: $link-hover; text-decoration: underline; }
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.3px;
-  color: $fg;
+  color: $fg-bright;
   display: inline-flex;
   align-items: center;
   gap: $space-2;
@@ -120,10 +125,11 @@ a:hover { color: $link-hover; text-decoration: underline; }
   height: 2.25rem;
   border: 1px solid $border;
   border-radius: $radius-sm;
-  background: transparent;
+  background: $bg-elevated;
   color: $fg-muted;
   cursor: pointer;
-  &:hover { color: $fg; background: $bg-soft; }
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover { color: $fg-bright; background: $bg-soft; }
   svg { width: 1.15rem; height: 1.15rem; }
 }
 
@@ -148,15 +154,16 @@ a:hover { color: $link-hover; text-decoration: underline; }
 }
 
 .menu-collapse-all {
-  border: 0;
-  background: transparent;
+  border: 1px solid $border;
+  background: $bg-elevated;
   color: $fg-subtle;
   font-size: 0.85rem;
   line-height: 1;
   cursor: pointer;
-  padding: 2px 6px;
-  border-radius: $radius-sm;
-  &:hover { color: $fg; background: $bg-soft; }
+  padding: 4px 12px;
+  border-radius: $radius-md;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover { color: $fg-bright; background: $bg-soft; }
 }
 
 .menu-list {
@@ -172,9 +179,10 @@ details.menu-branch > summary.menu-toggle {
   align-items: center;
   gap: $space-2;
   padding: 5px 8px;
-  border-radius: $radius-sm;
+  border-radius: $radius-md;
   cursor: pointer;
   list-style: none;
+  transition: background 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   &:hover { background: $bg-soft; }
   // hide native disclosure marker on WebKit
   &::-webkit-details-marker { display: none; }
@@ -190,7 +198,7 @@ details.menu-branch > summary.menu-toggle {
   border-right: 2px solid $fg-subtle;
   border-bottom: 2px solid $fg-subtle;
   transform: rotate(-45deg);
-  transition: transform 0.15s ease;
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   opacity: 0.7;
 }
 .menu-branch[open] > .menu-toggle::before { transform: rotate(45deg); }
@@ -203,11 +211,12 @@ details.menu-branch > summary.menu-toggle {
   align-items: center;
   gap: $space-2;
   padding: 5px 8px;
-  border-radius: $radius-sm;
+  border-radius: $radius-md;
   color: $fg-muted;
   line-height: 1.3;
-  &:hover { color: $fg; background: $bg-soft; text-decoration: none; }
-  &.is-current { color: $accent; font-weight: 600; background: rgba(139, 155, 255, 0.10); }
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover { color: $fg-bright; background: $bg-soft; text-decoration: none; }
+  &.is-current { color: $on-fill; font-weight: 400; background: $accent; }
 }
 
 // Leaf menu item: icon + title, whole row clickable
@@ -216,11 +225,12 @@ details.menu-branch > summary.menu-toggle {
   align-items: center;
   gap: $space-2;
   padding: 5px 8px;
-  border-radius: $radius-sm;
+  border-radius: $radius-md;
   color: $fg-muted;
   line-height: 1.3;
-  &:hover { color: $fg; background: $bg-soft; text-decoration: none; }
-  &.is-current { color: $accent; font-weight: 600; background: rgba(139, 155, 255, 0.10); }
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover { color: $fg-bright; background: $bg-soft; text-decoration: none; }
+  &.is-current { color: $on-fill; font-weight: 400; background: $accent; }
 }
 
 .menu-title-text {
@@ -241,16 +251,17 @@ details.menu-branch > summary.menu-toggle {
 }
 
 .page-marker { color: $accent; font-size: 0.8em; margin-left: 2px; }
+.is-current .page-marker { color: $on-fill; }
 
 .menu-item.is-current-item > .menu-link,
-.menu-item.is-current-item > .menu-item-link { color: $accent; }
+.menu-item.is-current-item > .menu-item-link { color: $on-fill; }
 
 @media (max-width: 720px) {
   .menu-collapse-all { display: none; }
 }
 
 /* ------------------------------------------------------------
-   Content — typography & markdown
+   Content — typography & markdown (scale 40 / 25 / 16)
    ------------------------------------------------------------ */
 .content-body {
   max-width: 46rem; // comfortable measure for reading
@@ -264,10 +275,12 @@ details.menu-branch > summary.menu-toggle {
 }
 
 .page-title {
-  font-size: 2rem;
+  font-size: 2.5rem; // 40px
+  font-weight: 700;
   line-height: 1.25;
   margin: 0 0 $space-2;
   letter-spacing: -0.01em;
+  color: $fg-bright;
 }
 
 .page-lead { color: $fg-muted; font-size: 1.08rem; margin: 0; }
@@ -276,28 +289,30 @@ details.menu-branch > summary.menu-toggle {
   h1, h2, h3, h4, h5, h6 {
     margin: $space-6 0 $space-3;
     line-height: 1.3;
+    font-weight: 700;
+    color: $fg-bright;
     scroll-margin-top: calc(#{$header-h} + 12px);
     position: relative;
   }
-  h1 { font-size: 1.6rem; border-bottom: 1px solid $border; padding-bottom: $space-2; }
-  h2 { font-size: 1.35rem; margin-top: $space-7; padding-bottom: $space-2; border-bottom: 1px solid $border; }
-  h3 { font-size: 1.15rem; }
-  h4 { font-size: 1.02rem; }
+  h1 { font-size: 1.5625rem; border-bottom: 1px solid $border; padding-bottom: $space-2; } // 25px
+  h2 { font-size: 1.25rem; margin-top: $space-7; padding-bottom: $space-2; border-bottom: 1px solid $border; }
+  h3 { font-size: 1.125rem; }
+  h4 { font-size: 1rem; }
 
   p { margin: 0 0 $space-4; }
   ul, ol { margin: 0 0 $space-4; padding-left: $space-5; }
   li { margin: $space-1 0; }
   li > ul, li > ol { margin-bottom: 0; }
 
-  strong { color: $fg; }
+  strong { color: $fg-bright; }
   em { color: $fg; }
 
   blockquote {
     margin: $space-4 0;
-    padding: $space-1 $space-4;
+    padding: $space-3 $space-5;
     border-left: 3px solid $accent;
-    background: $bg-soft;
-    border-radius: 0 $radius-sm $radius-sm 0;
+    background: $bg-elevated;
+    border-radius: 0 $radius-lg $radius-lg 0;
     color: $fg-muted;
     p { margin: $space-2 0; }
   }
@@ -314,14 +329,14 @@ details.menu-branch > summary.menu-toggle {
     margin: $space-4 0;
     font-size: 0.95rem;
     th, td { padding: $space-2 $space-3; border: 1px solid $border; text-align: left; }
-    th { background: $bg-soft; color: $fg; font-weight: 600; }
+    th { background: $bg-elevated; color: $fg-bright; font-weight: 700; }
     tr:nth-child(2n) td { background: rgba(255,255,255,0.02); }
   }
 
   code {
     font-family: $font-mono;
     font-size: 0.9em;
-    background: $bg-code;
+    background: $bg-elevated;
     border: 1px solid $border;
     border-radius: 4px;
     padding: 0.1rem 0.35rem;
@@ -330,11 +345,11 @@ details.menu-branch > summary.menu-toggle {
 
   pre {
     margin: $space-4 0;
-    padding: $space-4;
+    padding: $space-5;
     overflow-x: auto;
     background: $bg-code;
     border: 1px solid $border;
-    border-radius: $radius-md;
+    border-radius: $radius-lg;
     code {
       background: transparent;
       border: 0;
@@ -350,11 +365,11 @@ details.menu-branch > summary.menu-toggle {
     height: auto;
     display: block;
     margin: $space-4 auto;
-    border-radius: $radius-md;
+    border-radius: $radius-lg;
   }
 }
 
-// Heading anchor links (GitHub-style)
+// Heading anchor links
 .heading-link {
   margin-left: $space-2;
   color: $fg-subtle;
@@ -371,17 +386,18 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
 }
 
 /* ------------------------------------------------------------
-   Syntax highlighted code blocks (+ language chip, copy button)
+   Syntax highlighted code blocks (card: 12px radius, 24px pad)
+   + accent copy button
    ------------------------------------------------------------ */
 .highlight {
   position: relative;
   margin: $space-4 0;
   pre {
     margin: 0;
-    padding: $space-4;
+    padding: $space-5;
     background: $bg-code;
     border: 1px solid $border;
-    border-radius: $radius-md;
+    border-radius: $radius-lg;
     overflow-x: auto;
   }
   code { background: transparent; }
@@ -392,18 +408,19 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
   top: $space-2;
   right: $space-2;
   z-index: 1;
-  padding: 3px 8px;
-  font-size: 0.72rem;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 400;
   font-family: $font-sans;
-  color: $fg-subtle;
-  background: $bg-soft;
-  border: 1px solid $border;
-  border-radius: $radius-sm;
+  color: $on-fill;
+  background: $accent;
+  border: 0;
+  border-radius: $radius-md;
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.15s ease;
-  &:hover { color: $fg; background: $border-strong; }
-  &.is-copied { color: #8dd88a; border-color: #3a6e44; }
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover { background: $accent-hover; }
+  &.is-copied { background: $success; }
 }
 .highlight:hover .code-copy, .highlight .code-copy:focus { opacity: 1; }
 
@@ -431,9 +448,10 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
 .toc a {
   color: $fg-muted;
   display: block;
-  padding: 2px 0;
+  padding: 2px 0 2px $space-2;
   border-left: 2px solid transparent;
-  &:hover { color: $fg; text-decoration: none; }
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover { color: $fg-bright; text-decoration: none; }
   &.is-active {
     color: $accent;
     border-left-color: $accent;
@@ -459,7 +477,7 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
   gap: 2px;
   color: $fg-muted;
   span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: $fg-subtle; }
-  strong { color: $fg; font-weight: 600; }
+  strong { color: $fg-bright; font-weight: 700; }
   &:hover { color: $link-hover; text-decoration: none; strong { color: $link-hover; } }
 }
 .pager-next { align-items: flex-end; text-align: right; }
@@ -480,7 +498,7 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
 }
 
 /* ------------------------------------------------------------
-   Shortcodes: color / bg
+   Shortcodes: color / bg / chip
    ------------------------------------------------------------ */
 .color-swatch,
 .color-chip {
@@ -488,12 +506,12 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
   align-items: center;
   gap: $space-2;
   padding: 3px 10px;
-  border-radius: $radius-sm;
+  border-radius: $radius-md;
   font-family: $font-mono;
   font-size: 0.85rem;
   border: 1px solid $border;
   color: $fg;
-  background: $bg-soft;
+  background: $bg-elevated;
   margin: 0 2px 4px 0;
 }
 .color-chip { cursor: pointer; }
@@ -528,7 +546,7 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
 .uuid-link { border-bottom: 1px dashed currentColor; }
 .uuid-missing {
   color: $danger;
-  border: 1px dashed rgba(239,122,112,0.5);
+  border: 1px dashed rgba(255,125,135,0.5);
   border-radius: $radius-sm;
   padding: 0 4px;
   font-size: 0.9em;
@@ -538,9 +556,9 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
 .color-chip-hex { color: $fg-subtle; font-size: 0.8em; }
 
 /* ------------------------------------------------------------
-   Mobile — collapse the two sidebars into overlay drawers
+   Responsive — collapse the two sidebars into overlay drawers
    ------------------------------------------------------------ */
-@media (max-width: 1080px) {
+@media (max-width: 1024px) {
   .site-body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -553,13 +571,22 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
     max-width: 320px;
     background: $bg-elevated;
     border: 0;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
     max-height: calc(100vh - #{$header-h});
     overflow-y: auto;
     padding: $space-5 $space-4;
   }
-  .sidebar-left { left: 0; transform: translateX(-100%); transition: transform 0.22s ease; }
-  .sidebar-right { right: 0; transform: translateX(100%); transition: transform 0.22s ease; }
+  .sidebar-left {
+    left: 0;
+    border-right: 1px solid $border;
+    transform: translateX(-100%);
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .sidebar-right {
+    right: 0;
+    border-left: 1px solid $border;
+    transform: translateX(100%);
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
   .sidebar.open { transform: none; }
 
   .toggle { display: inline-flex; }
@@ -570,6 +597,7 @@ h4:hover .heading-link, h5:hover .heading-link, h6:hover .heading-link {
 }
 
 @media (max-width: 640px) {
+  .page-title { font-size: 1.5625rem; }
   .content-body, .page-heading { font-size: 0.98rem; }
   .site-header { padding: 0 $space-3; }
   .site-footer { flex-direction: column; text-align: center; }

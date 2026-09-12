@@ -1,20 +1,23 @@
 # Named color constants usable anywhere a hex value is expected:
-#   {{< color "claude" >}}         inline colored text
-#   {{< color text="claude" >}}    span with a custom class
-#   {{< bg "code" >}}text{{< /bg >}}   background-colored span
-#   {{< chip "claude" >}}          copy-able color chip (CSS var exposed too)
+#   {{< color "accent" >}}         inline colored text
+#   {{< color text="accent" >}}    span with a custom class
+#   {{< bg "elevated" >}}text{{< /bg >}}   background-colored span
+#   {{< chip "accent" >}}          copy-able color chip (CSS var exposed too)
 # Hex values may also be used directly: {{< color "#ff00aa" >}}
 # These constants are also exposed as --color-<name> CSS custom properties
 # (see layouts/partials/colors/vars.html), so shortcodes can reference them.
-primary:   '#8b9bff'
-accent:    '#c39bff'
-success:   '#6fd08c'
-warning:   '#e6b45a'
-danger:    '#ef7a70'
-info:      '#6ea8ff'
-mono:      '#9ede8a'
-claude:    '#d97757'
-bgdark:    '#14141c'
-bgcard:    '#20202d'
-gold:      '#e7c26e'
-mint:      '#8ce0c5'
+#
+# Palette: neutral dark surfaces + one vibrant blue accent + a small set of
+# semantic colors. Flat design — no rainbow syntax tones.
+primary:   '#00B5FF'
+accent:    '#33C4FF'
+surface:   '#0F111C'
+elevated:  '#22242E'
+text:      '#FFFFFF'
+muted:     '#989eb7'
+success:   '#48a982'
+warning:   '#db7e21'
+danger:    '#ff7d87'
+info:      '#4ec1ff'
+featured:  '#e1b3ff'
+hover:      '#4ec1ff'

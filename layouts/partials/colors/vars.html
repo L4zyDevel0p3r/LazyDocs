@@ -4,8 +4,11 @@
 {{- range $name, $value := $colors }}
 --color-{{ $name }}: {{ $value }};
 {{- end }}
---font-sans: {{ site.Params.fontSans | default "'Comic Shanns 2', 'Comic Sans MS', 'Chalkboard SE', system-ui, sans-serif" }};
---font-mono: {{ site.Params.fontMono | default "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" }};
+{{/* NOTE: safeHTML, not safeCSS. This partial renders in text context,
+     where CSS-typed strings still get HTML-escaped (quotes -> &#39;).
+     HTML-typed strings pass through verbatim. */}}
+--font-sans: {{ site.Params.fontSans | default "'Comic Shanns 2', 'Comic Sans MS', 'Chalkboard SE', system-ui, sans-serif" | safeHTML }};
+--font-mono: {{ site.Params.fontMono | default "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" | safeHTML }};
 --bg: {{ site.Params.bg | default "#0F111C" }};
 --fg: {{ site.Params.fg | default "#e4e8f5" }};
 --text-primary: #e4e8f5;

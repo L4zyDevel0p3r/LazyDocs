@@ -1,5 +1,7 @@
 ---
-title: Website Index
+title: Home
+icon: streamline/home
+order: 1
 id: home
 hide_title: true
 ---
@@ -15,11 +17,11 @@ how this site works and shows off every feature.
 
 ## What you'll find
 
-| Section | What it covers |
-| --- | --- |
-| [Guide](/guide/) | Writing pages, ordering, nesting, and every content feature |
+| Section                  | What it covers                                                   |
+| ------------------------ | ---------------------------------------------------------------- |
+| [Guide](/guide/)         | Writing pages, ordering, nesting, and every content feature      |
 | [Computer Science](/cs/) | A deep, nested tree demonstrating **indefinite parent→children** |
-| [Examples](/examples/) | Markdown + syntax highlighting + image embedding demos |
+| [Examples](/examples/)   | Markdown + syntax highlighting + image embedding demos           |
 
 > Tip: every heading on this site is linkable — hover a heading and click the
 > link icon that appears.

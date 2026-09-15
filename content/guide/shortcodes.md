@@ -1,45 +1,57 @@
 ---
 title: Shortcodes
-icon: code
+icon: streamline/bracket
 order: 4
-id: shortcodes
+id: guide-shortcodes
 ---
-
-# Shortcodes
 
 Shortcodes give you extra features beyond plain Markdown. This page documents
 the theme's built-in ones.
 
-## Colors
+# Colors
 
 Text color and background color are supported in two forms: **named
 constants** (from `data/colors.yaml`) and **raw hex codes**.
 
-### Text color
+## Text color
 
 Wrap text in the `color` shortcode:
 
 ```text
-{{< color "accent" >}}this text is vibrant blue{{< /color >}}
-{{< color "#ff00aa" >}}this text is hot pink{{< /color >}}
+{{</* color "accent" >}}this text is vibrant blue{{< /color */>}}
+{{</* color "#ff00aa" >}}this text is hot pink{{< /color */>}}
 ```
 
 - {{< color "accent" >}}this text is vibrant blue{{< /color >}}
 - {{< color "#ff00aa" >}}this text is hot pink{{< /color >}}
 
-### Background color
+## Background color
 
 The `bg` shortcode paints the background of the wrapped text:
 
 ```text
-{{< bg "success" >}}all green{{< /bg >}}
-{{< bg "#14263a" >}}hex dark blue chip{{< /bg >}}
+{{</* bg "success" >}}all green{{< /bg */>}}
+{{</* bg "#14263a" >}}hex dark blue chip{{< /bg */>}}
 ```
 
 - {{< bg "success" >}}all green{{< /bg >}}
 - {{< bg "#14263a" >}}hex dark blue chip{{< /bg >}}
 
-### Named palette
+## Color chip
+
+Use the `chip` shortcode to create color chips:
+
+```text
+{{</* chip "warning" */>}}
+{{</* chip "#ff00aa" */>}}
+```
+
+- {{< chip "warning" >}}
+- {{< chip "#ff00aa" >}}
+
+Click any chip to copy its hex value.
+
+## Named palette
 
 Define constants once in `data/colors.yaml`, reuse everywhere. Every constant
 also becomes a CSS custom property `--color-<name>`.
@@ -55,9 +67,7 @@ On this site the whole reachable palette is:
 
 {{< chip "primary" >}} {{< chip "accent" >}} {{< chip "surface" >}} {{< chip "elevated" >}} {{< chip "text" >}} {{< chip "muted" >}} {{< chip "success" >}} {{< chip "warning" >}} {{< chip "danger" >}} {{< chip "info" >}} {{< chip "featured" >}} {{< chip "hover" >}}
 
-Click any chip to copy its hex value.
-
-## Icons
+# Icons
 
 `{{</* icon "name" */>}}` renders an icon inline. Sources in priority order:
 
@@ -66,35 +76,43 @@ Click any chip to copy its hex value.
 3. An emoji / text literal
 
 ```text
-{{< icon "terminal" >}} run a command
+{{</* icon "terminal" */>}} run a command
 ```
 
 For example, this line renders an icon partial named `terminal`:
 {{< icon "terminal" >}} and here it is.
 
-This site ships a few icon partials — `guide`, `note`, `code`, `terminal`,
-`layers`, `cs`, `gauge`, `home` — but you can drop your own into
-`layouts/partials/icons/`.
+This site ships a few icon partials:
 
-## UUID links
+- {{< icon "doc" >}} `doc`
+- {{< icon "terminal" >}} `terminal`
+- {{< icon "streamline/home" >}} `streamline/home`
+- {{< icon "streamline/manual-book" >}} `streamline/manual-book`
+- {{< icon "streamline/bracket" >}} `streamline/bracket`
+- {{< icon "streamline/layers" >}} `streamline/layers`
+- {{< icon "streamline/link-chain" >}} `streamline/link-chain`
 
-`{{</* ref-uuid "uuid" */>}}` links to a page by its stable `id` (front
+but you can drop your own into `layouts/partials/icons/`.
+
+# UUID links
+
+`{{</* ref-uuid "uuid" /*/>}}` links to a page by its stable `id` (front
 matter), so moving the file won't break the link. See
-[Links & images](/guide/links-images/) for the full write-up.
+[Links & images](guide-links-images) for the full write-up.
 
-{{< ref-uuid "getting-started" />}}
+{{< ref-uuid "guide-getting-started" />}}
 
-## All shortcodes at a glance
+# All shortcodes at a glance
 
-| Shortcode | Description |
-| --- | --- |
-| `color` | Inline text color (named or hex) |
-| `bg` | Inline background color (named or hex) |
-| `chip` | Click-to-copy color swatch |
-| `icon` | Inline icon from a partial / SVG / emoji |
-| `ref-uuid` | Link to a page by its front-matter `id` |
-| `<img>` / `![…]` | Images (see [Links & images](/guide/links-images/)) |
+| Shortcode        | Description                                         |
+| ---------------- | --------------------------------------------------- |
+| `color`          | Inline text color (named or hex)                    |
+| `bg`             | Inline background color (named or hex)              |
+| `chip`           | Click-to-copy color swatch                          |
+| `icon`           | Inline icon from a partial / SVG / emoji            |
+| `ref-uuid`       | Link to a page by its front-matter `id`             |
+| `<img>` / `![…]` | Images (see [Links & images](guide-links-images))   |
 
 > A reminder: to *show* shortcode syntax in your notes (like the code block
-> above) you escape the closing `>` so Hugo doesn't run it — use
-> `{{</* icon "x" */>}}` instead of a raw `{{< icon "x" >}}`.
+> above) you escape the braces so Hugo doesn't run it — use
+> `{{</*/* icon "x" */*/>}}` instead of a raw `{{</* icon "x" */>}}`.

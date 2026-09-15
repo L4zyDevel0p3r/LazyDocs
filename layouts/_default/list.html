@@ -1,3 +1,31 @@
 {{ define "main" }}
-  {{ .Content }}
+  {{ if not .Params.hide_title }}
+    <header class="page-heading">
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{ with .Description }}
+        <p class="page-lead">{{ . }}</p>
+      {{ end }}
+    </header>
+  {{ end }}
+
+  <article class="content-body">
+    {{ .Content }}
+  </article>
+
+  {{ with .Params.tags }}
+    <footer class="content-foot">
+      {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+    </footer>
+  {{ end }}
+
+  {{ if or .NextInSection .PrevInSection }}
+    <nav class="pagination" aria-label="Document navigation">
+      {{ with .NextInSection }}
+        <a class="pager pager-prev" href="{{ .RelPermalink }}"><span>Previous</span><strong>{{ .Title }}</strong></a>
+      {{ end }}
+      {{ with .PrevInSection }}
+        <a class="pager pager-next" href="{{ .RelPermalink }}"><span>Next</span><strong>{{ .Title }}</strong></a>
+      {{ end }}
+    </nav>
+  {{ end }}
 {{ end }}

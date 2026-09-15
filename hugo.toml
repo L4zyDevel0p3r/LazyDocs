@@ -43,7 +43,7 @@ cleanDestinationDir = true
 
   # Pagination depth for the auto-generated table of contents.
   [markup.tableOfContents]
-    startLevel = 2
+    startLevel = 1
     endLevel = 3
     ordered = false
 

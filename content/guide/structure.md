@@ -1,43 +1,37 @@
 ---
 title: Structure & Menu
-icon: layers
+icon: streamline/layers
 order: 2
-id: structure
+id: guide-structure
 ---
-
-# Structure & Menu
 
 The left menu is generated from your `content/` tree — you never configure
 it manually. These are the exact rules.
 
-## How items appear
+# How items appear
 
 The site scans `content/` and turns it into an ordered list:
 
-- **Every Markdown file** (regular or `index.md`) becomes one menu item.
+- **Every Markdown file** becomes one menu item.
 - A directory that contains Markdown has a page for the directory itself:
-  - `_index.md` → Hugo's native section convention (recommended).
-  - `index.md` inside a directory → identical result, also supported
-    (see the Prometheus example in [Examples](/examples/prometheus/)).
-  - `index.md` at the **top level** is *not* recommended — put your home
-    content in `content/_index.md` instead so it can have children.
-- A file whose path starts with `<dir>/index` **is** the `<dir>` page, so the
+  - `_index.md` → Hugo's native section convention.
+- A file whose path starts with `<dir>/_index.md` **is** the `<dir>` page, so the
   items *inside* that directory render as its children — this is what gives
   you nested, collapsible branches.
 - The home page (`content/_index.md`) is rendered as the site landing page
   but is **not** listed in the menu.
 
-## Ordering
+# Ordering
 
 Each page can set an `order` number in front matter; items are sorted by it
 (ascending, ties broken by filename). No `order` → falls back to a stable,
 deterministic order from the file path, so pages still render in a useful
 sequence without extra work.
 
-```markdown
+```yaml
 ---
-title: Outbox Pattern
-order: 1
+title: Structure & Menu
+order: 2
 ---
 ```
 
@@ -46,11 +40,10 @@ Nested levels keep their own independently-sorted order:
 1. Delivery Semantics ……… `order: 1`
 2. Reliability …………… `order: 2`
 
-## Infinite nesting
+# Infinite nesting
 
 There is no fixed depth limit. Every `_index.md` can contain siblings and
-deeper directories, so you can nest as deep as you like — see the full
-[Computer Science](/cs/) demo:
+deeper directories, so you can nest as deep as you like:
 
 ```text
 Computer Science
@@ -68,7 +61,7 @@ Computer Science
     └── C++
 ```
 
-## Rendering of the menu
+# Rendering of the menu
 
 Each row is **icon on the left, title on the right**, and branches are
 collapsible — collapsed by default, remembering state as you navigate. The

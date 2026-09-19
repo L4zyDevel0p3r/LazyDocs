@@ -20,4 +20,7 @@ warning:   '#db7e21'
 danger:    '#ff7d87'
 info:      '#4ec1ff'
 featured:  '#e1b3ff'
-hover:      '#4ec1ff'
+hover:     '#4ec1ff'
+
+emphasize1: '#ff00ee'
+emphasize2: '#2ce636'

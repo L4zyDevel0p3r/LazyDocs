@@ -160,3 +160,56 @@ This is essential for microservices where the auth server signs tokens with its 
 	```
 
 	Or there's another form of this attack where the server supports both symmertic and asymmetric algorithms and chooses them based on the `alg` header. The attacker can extract the public key, create a token using a symmetric algorithm and sign it with the public key and send it to the server. Then the server will treat the public key as an HMAC secret and verifies the token.
+
+# JWKS
+
+**JSON Web Key Set** is a JSON object that contains a set of **JSON Web Keys (JWKs)**, each representing a public cryptographic key.
+
+Think of it as the keyring that holds all the public keys used within a system. Servers and identity providers use it to publish the public keys needed to verify the digital signatures of JWTs.
+
+## How it Works
+
+- **Signing:** An authorization server signs a JWT using a private cryptographic key.
+- **Publishing:** The server publishes the matching public keys in a JWKS document at a public URL, often ending in `/.well-known/jwks.json`.
+- **Verification:** When an API or client receives a JWT, it reads the key ID (`kid`) from the token header, looks up the matching public key in the JWKS Endpoint Guide, and verifies that the token is authentic.
+
+## Structure
+
+A JWKS has a simple root structure containing a single required member:
+
+- `keys`: An array of JWK objects representing individual cryptographic keys.
+
+```json
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "alg": "RS256",
+      "use": "sig",
+      "kid": "example-key-id-1",
+      "n": "u_example_modulus_base64url...",
+      "e": "AQAB"
+    }
+  ]
+}
+```
+
+Each key object inside the `keys` array defines metadata and cryptographic parameters:
+
+- **`kty` --- Key Type:** The cryptographic algorithm family used with the key (e.g., `RSA` or `EC`).
+- **`alg` --- Algorithm:** The specific cryptographic algorithm intended for the key (e.g., `RS256` or `ES256`).
+- **`use` --- Public Key Use:** The intended use of the key; `sig` means signature verification, and `enc` means encryption.
+- **`kid` --- Key ID:** A unique identifier used to match a specific key against the `kid` header in an incoming JWT.
+
+There are algorithm-specific parameters too:
+
+- **RSA Keys:** Includes `n` (modulus) and `e` (exponent) encoded as base64url values.
+- **Elliptic Curve (EC) Keys:** Includes `crv` (curve name like `P-256`), `x` coordinate, and `y` coordinate.
+- **X.509 Certificates:** Optionally includes `x5c` (certificate chain) or `x5t` (thumbprint).
+
+## Benefits of Using JWKS
+
+By using JWKS, we gain several benefits:
+
+- **Key Rotation:** Servers can change or rotate their signing keys without breaking client applications, since multiple active keys can coexist in the set.
+- **Centralized Security:** Applications do not need hardcoded keys; they fetch them dynamically and securely over HTTPS.

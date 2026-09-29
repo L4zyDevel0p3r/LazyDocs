@@ -108,25 +108,28 @@
   {{ $current := false }}
   {{ with $.ctx.page }}{{ with .File }}{{ $current = eq $node.File.Path $.ctx.page.File.Path }}{{ end }}{{ end }}
 
-  <li class="menu-item {{ if $current }}is-current-item{{ end }}">
+  <li class="menu-item {{ if $current }}is-current-item{{ end }} {{ if gt (len $kids) 0 }}menu-branch{{ end }}">
     {{ if gt (len $kids) 0 }}
-      <details class="menu-branch">
-        <summary class="menu-toggle">
-          {{ partial "pageicon.html" (dict "page" $node "ctx" $.ctx) }}
-          <a class="menu-link {{ if $current }}is-current{{ end }}" href="{{ $node.RelPermalink }}">{{ $node.Title }}</a>
+      <button class="menu-toggle" aria-expanded="false" aria-labelledby="menu-toggle-label-{{ $node.File.Path }}">
+        <span class="menu-toggle-icon">{{ partial "pageicon.html" (dict "page" $node "ctx" $.ctx) }}</span>
+        <div class="menu-toggle-title">
+          <a class="menu-link {{ if $current }}is-current{{ end }}" href="{{ $node.RelPermalink }}" id="menu-toggle-label-{{ $node.File.Path }}" title="{{ $node.Title }}">{{ $node.Title }}</a>
           {{ if $current }}<span class="page-marker" aria-hidden="true">★</span>{{ end }}
-        </summary>
-        <ul class="menu-list">
-          {{ range $kids }}
-            {{ template "lazydocs-menu-recursive" dict "item" . "ctx" ($.ctx) "childrenOf" ($.childrenOf) }}
-          {{ end }}
-        </ul>
-      </details>
+        </div>
+        <span class="menu-toggle-chevron" aria-hidden="true">▸</span>
+      </button>
+      <ul class="menu-list">
+        {{ range $kids }}
+          {{ template "lazydocs-menu-recursive" dict "item" . "ctx" ($.ctx) "childrenOf" ($.childrenOf) }}
+        {{ end }}
+      </ul>
     {{ else }}
       <a class="menu-item-link" href="{{ $node.RelPermalink }}">
-        {{ partial "pageicon.html" (dict "page" $node "ctx" $.ctx) }}
-        <span class="menu-title-text">{{ $node.Title }}</span>
-        {{ if $current }}<span class="page-marker" aria-hidden="true">★</span>{{ end }}
+        <span class="menu-item-icon">{{ partial "pageicon.html" (dict "page" $node "ctx" $.ctx) }}</span>
+        <span class="menu-item-title">
+          <span class="menu-title-text" title="{{ $node.Title }}">{{ $node.Title }}</span>
+          {{ if $current }}<span class="page-marker" aria-hidden="true">★</span>{{ end }}
+        </span>
       </a>
     {{ end }}
   </li>

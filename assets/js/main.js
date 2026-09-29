@@ -26,16 +26,58 @@ if (tocBtn) {
 }
 
 /* ------------------------------------------------------------
-   Menu: collapse / expand all branches
+   Document menu collapsible items
+   ------------------------------------------------------------ */
+(() => {
+  const docMenu = document.getElementById('doc-menu');
+  if (!docMenu) return;
+
+  // Set all branch buttons to collapsed state by default
+  const branchButtons = docMenu.querySelectorAll('.menu-branch button.menu-toggle');
+  branchButtons.forEach(btn => {
+    btn.setAttribute('aria-expanded', 'false');
+  });
+
+  // Toggle functionality for branch buttons
+  docMenu.addEventListener('click', (e) => {
+    // Find the closest button ancestor
+    const button = e.target.closest('.menu-branch button.menu-toggle');
+
+    // If no button ancestor, this click is not on a menu toggle - do nothing
+    if (!button) return;
+
+    // If the direct target of the click is a link, allow navigation (don't prevent default)
+    if (e.target.tagName === 'A') return;
+
+    // Otherwise, this is a click on the button itself (icon, chevron, etc.)
+    // Prevent default to stop any button-specific behavior and toggle the menu
+    e.preventDefault();
+
+    // Toggle the expanded state
+    const isExpanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!isExpanded));
+  });
+})();
+
+/* ------------------------------------------------------------
+   Menu: collapse / expand all branches (buttons)
    ------------------------------------------------------------ */
 const collapseAll = $('.menu-collapse-all');
-const branches = () => $$('#doc-menu details.menu-branch');
+const branches = () => $$('#doc-menu li.menu-branch');
 
 if (collapseAll) {
   collapseAll.addEventListener('click', () => {
-    const anyOpen = branches().some((d) => d.open);
-    branches().forEach((d) => { d.open = !anyOpen; });
-    collapseAll.querySelector('span').textContent = anyOpen ? '−' : '+';
+    const anyExpanded = Array.from(branches()).some((li) => {
+      const btn = li.querySelector('button.menu-toggle');
+      return btn && btn.getAttribute('aria-expanded') === 'true';
+    });
+    branches().forEach((li) => {
+      const btn = li.querySelector('button.menu-toggle');
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(!anyExpanded));
+      }
+    });
+    collapseAll.querySelector('span').textContent = anyExpanded ? '−' : '+';
   });
 }
 

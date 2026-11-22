@@ -52,3 +52,15 @@ But it's usually acceptable:
 4. You can separate the table to a different database. In some designs, the outbox table lives in the same database as business data for atomicity, but the polling or CDC reader can be pointed at a {{<color "emphasize2">}}read replica{{</color>}}. Writes still hit the primary, but reads don't.
 
 At the end, the extra load is the price you pay for atomicity and reliability. For high-throughput systems, you might choose a different approach (like Kafka's idempotent producer and transactional writes), but then you're trading database simplicity for broker-side complexity. For the vast majority of systems, the reliability gain far outweighs the cost.
+
+# Pitfalls & Anti-patterns
+
+> Note:
+>
+> This section is based on Kafka configuration properties. But the idea applies everywhere.
+
+## Setting `acks=0`
+
+Outbox demands {{<color "emphasize1">}}at-least-once{{</color>}} delivery to make sure messages are {{<color "emphasize2">}}delivered{{</color>}} and {{<color "emphasize2">}}persisted{{</color>}} in the broker successfully. Setting `acks=0` sets delivery to {{<color "warning">}}at-most-once{{</color>}} --- the broker does not send any acknowledgement to the producer (fire‑and‑forget), which breaks the whole point of Outbox pattern.
+
+So it must either be a higher number or `all` (broker will block until message is committed by all in-sync replicas).

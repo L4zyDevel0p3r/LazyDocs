@@ -1,7 +1,7 @@
 ---
 title: Semantics
 icon: streamline/manual-book
-order: 0
+order: 1
 id: aeb02262-bad6-4711-abb0-5d8819325abc
 ---
 

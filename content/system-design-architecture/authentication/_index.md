@@ -1,7 +1,7 @@
 ---
 title: Authentication
 icon: streamline/padlock-square-1
-order: 2
+order: 3
 id: ac29c57e-7ce9-42c2-bdbe-47b1b8049fea
 ---
 

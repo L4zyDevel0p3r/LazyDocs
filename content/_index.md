@@ -8,25 +8,15 @@ hide_title: true
 
 # LazyDocs
 
-A dark, modern **Hugo** site for your notes and documents — with an
-auto-generated, nested, orderable document menu.
+This is my knowledge repository.
 
-Use the **left sidebar** to navigate your documents, the **right sidebar**
-for the table of contents of the current page. Everything below documents
-how this site works and shows off every feature.
+Anything I learn about computer science will be documented here.
 
-## What you'll find
+To get started, use the **left sidebar** to navigate documents, the **right sidebar**
+for the table of contents of the current page, or {{<ref-uuid "guide" />}} to see how
+this site works and its features.
 
-| Section                  | What it covers                                                   |
-| ------------------------ | ---------------------------------------------------------------- |
-| [Guide](/guide/)         | Writing pages, ordering, nesting, and every content feature      |
-| [Computer Science](/cs/) | A deep, nested tree demonstrating **indefinite parent→children** |
-| [Examples](/examples/)   | Markdown + syntax highlighting + image embedding demos           |
-
-> Tip: every heading on this site is linkable — hover a heading and click the
-> link icon that appears.
-
-## Structure at a glance
+# Structure at a glance
 
 The documents live in `content/`. Each directory holds a `_index.md`
 (its own page) plus sibling `.md` files, and it can contain deeper
@@ -34,16 +24,17 @@ directories that nest further:
 
 ```text
 content
-├── _index.md            ← this page (home, not shown in the menu)
-├── guide/               ← usage documentation
+├── _index.md                     ← this page (home)
+├── guide/                        ← usage documentation
 │   ├── _index.md
-│   ├── structure.md     ← ordering & nesting (page is a menu item)
+│   ├── structure.md              ← ordering & nesting (page is a menu item)
 │   └── …
-├── cs/                  ← Computer Science (deep nesting demo)
-│   ├── _index.md
-│   └── …
-└── examples/            ← feature showcase
+└── system-design-architecture/   ← System Design & Architecture (deep nesting)
+    ├── _index.md
+    ├── how-to
+    │   ├── delivery-framework.md
+    │   └── _index.md
     └── …
 ```
 
-Read the [structure guide](/guide/structure/) for the exact rules.
+Read the [structure guide](guide-structure) for the exact rules.

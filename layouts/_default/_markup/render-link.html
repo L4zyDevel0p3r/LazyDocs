@@ -8,7 +8,7 @@
 */}}
 {{ $dest := .Destination }}
 {{ $target := false }}
-{{ range site.RegularPages }}
+{{ range site.Pages }}
   {{ if eq .Params.id $dest }}{{ $target = . }}{{ end }}
 {{ end }}
 

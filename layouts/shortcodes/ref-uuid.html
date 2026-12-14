@@ -14,7 +14,7 @@
 {{ $label := .Get 1 | default (.Get "text") | default "" }}
 
 {{ $target := false }}
-{{ range site.RegularPages }}
+{{ range site.Pages }}
   {{ if eq .Params.id $uuid }}{{ $target = . }}{{ end }}
 {{ end }}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ block "title" . }}{{ with .Title }}{{ . }} · {{ end }}{{ site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
-    <link rel="icon" href="{{ partial "favicon.html" . | absURL }}">
+    <link rel="icon" href="{{ partial "favicon.html" . | strings.TrimSpace | absURL }}">
     {{ partialCached "head.html" . }}
   </head>
 

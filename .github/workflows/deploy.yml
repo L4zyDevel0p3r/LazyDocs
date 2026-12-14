@@ -37,8 +37,23 @@ jobs:
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: latest
-          extended: true
+          hugo-version: '0.172.2'
+
+      - name: Install Dart Sass
+        run: |
+          DART_SASS_VERSION=1.109.0
+      
+          curl -fsSL \
+            "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
+            -o dart-sass.tar.gz
+      
+          mkdir -p "${HOME}/.local"
+      
+          tar -xzf dart-sass.tar.gz -C "${HOME}/.local"
+      
+          echo "${HOME}/.local/dart-sass" >> "$GITHUB_PATH"
+      
+          rm dart-sass.tar.gz
 
       - name: Cache Hugo resources
         uses: actions/cache@v4
@@ -55,7 +70,6 @@ jobs:
           hugo \
             --gc \
             --minify \
-            --cleanDestinationDir \
             --enableGitInfo \
             --environment production \
             --baseURL "${{ steps.pages.outputs.base_url }}"
